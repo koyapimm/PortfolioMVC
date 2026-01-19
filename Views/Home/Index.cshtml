@@ -1,0 +1,40 @@
+@model PortfolioMVC.Models.PersonsTable
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+@* Hero Section *@
+@await Html.PartialAsync("Components/_Hero", Model)
+
+@* About Section *@
+@await Html.PartialAsync("Components/_About", Model)
+
+@* Skills Section *@
+@await Html.PartialAsync("Components/_Skills", Model?.SkillsTables)
+
+@* Education Section *@
+@await Html.PartialAsync("Components/_Education", Model?.EducationTables)
+
+@* Experience Section *@
+@await Html.PartialAsync("Components/_Experience", Model?.ExperienceTables)
+
+@* Services Section *@
+@await Html.PartialAsync("Components/_Services", Model?.ServicesTables)
+
+@* Projects Section *@
+@await Html.PartialAsync("Components/_Projects", Model?.ProjectTables)
+
+@* Certificates Section *@
+@await Html.PartialAsync("Components/_Certificates", Model?.CertificateTables)
+
+@* Awards Section *@
+@await Html.PartialAsync("Components/_Awards", Model?.AwardsTables)
+
+@* Articles Section *@
+@await Html.PartialAsync("Components/_Articles", Model?.ArticlesTables)
+
+@* Testimonials Section *@
+@await Html.PartialAsync("Components/_Testimonials", Model?.TestimonialsTables)
+
+@* Contact Section *@
+@await Html.PartialAsync("Components/_Contact", Model)

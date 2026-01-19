@@ -1,0 +1,16 @@
+@{
+    var id = ViewData["Id"];
+    var deleteConfirm = ViewData["DeleteConfirm"] as string ?? "Bu kaydı silmek istediğinize emin misiniz?";
+}
+
+<div class="flex items-center justify-end gap-1">
+    <a asp-action="Edit" asp-route-id="@id" class="p-2 rounded-lg text-text-muted hover:text-white hover:bg-card-dark transition-colors" title="Düzenle">
+        <span class="material-symbols-outlined text-[20px]">edit</span>
+    </a>
+    <form asp-action="Delete" asp-route-id="@id" method="post" class="inline delete-form">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="p-2 rounded-lg text-text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Sil" onclick="return confirm('@Html.Raw(deleteConfirm.Replace("'", "\\'"))');">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+    </form>
+</div>

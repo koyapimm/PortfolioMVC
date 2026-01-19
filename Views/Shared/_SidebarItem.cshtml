@@ -1,0 +1,15 @@
+@{
+    var icon = ViewData["Icon"] as string;
+    var text = ViewData["Text"] as string;
+    var controller = ViewData["Controller"] as string;
+    var current = ViewData["Current"] as string;
+    var isActive = current == controller;
+}
+
+<li>
+    <a asp-area="Admin" asp-controller="@controller" asp-action="Index" 
+       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all @(isActive ? "bg-primary text-white" : "text-text-muted hover:bg-card-dark hover:text-white")">
+        <span class="material-symbols-outlined text-[20px]">@icon</span>
+        <span class="text-sm font-medium">@text</span>
+    </a>
+</li>

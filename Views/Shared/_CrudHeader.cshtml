@@ -1,0 +1,39 @@
+@{
+    var title = ViewData["PageTitle"] as string ?? ViewData["Title"] as string;
+    var subtitle = ViewData["Subtitle"] as string;
+    var controller = ViewData["Controller"] as string;
+    var showAddButton = ViewData["ShowAddButton"] as bool? ?? true;
+}
+
+<div class="flex items-center justify-between mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-white">@title</h2>
+        @if (!string.IsNullOrEmpty(subtitle))
+        {
+            <p class="text-text-muted text-sm mt-1">@subtitle</p>
+        }
+    </div>
+    @if (showAddButton)
+    {
+        <a asp-action="Create" class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            Yeni Ekle
+        </a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="mb-4 px-4 py-3 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="mb-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">error</span>
+        @TempData["Error"]
+    </div>
+}

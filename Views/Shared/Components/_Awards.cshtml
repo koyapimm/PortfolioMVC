@@ -1,0 +1,34 @@
+@model IEnumerable<PortfolioMVC.Models.AwardsTable>
+
+@if (Model?.Any() == true)
+{
+    <section id="awards" class="py-20 px-4 md:px-8 bg-surface-dark/30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-extrabold text-white mb-2">Ödüller & Başarılar</h2>
+            <p class="text-text-muted text-lg mb-12 max-w-2xl">Tasarım ve teknik mükemmellik alanında aldığım takdirler.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach (var award in Model)
+                {
+                    <div class="group flex flex-col gap-6 rounded-xl border border-border-dark bg-card-dark p-6 hover:-translate-y-1 hover:border-primary/50 transition-all duration-300">
+                        <div class="flex items-start justify-between">
+                            <div class="flex size-12 items-center justify-center rounded-full bg-primary/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-[28px]">trophy</span>
+                            </div>
+                            <span class="rounded-full bg-[#223c49] px-3 py-1 text-xs font-bold text-text-muted">
+                                @award.AwardYear
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors">@award.AwardTitle</h3>
+                            <p class="flex items-center gap-2 text-sm text-text-muted mt-2">
+                                <span class="material-symbols-outlined text-lg">business</span>
+                                @award.AwardFrom
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

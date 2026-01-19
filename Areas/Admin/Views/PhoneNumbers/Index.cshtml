@@ -1,0 +1,48 @@
+@model IEnumerable<PortfolioMVC.Models.PhoneNumbersTable>
+@{
+    ViewData["Title"] = "Telefon Numaraları";
+}
+
+@await Html.PartialAsync("_CrudHeader", new ViewDataDictionary(ViewData) {
+    { "PageTitle", "Telefon Numaraları" }, { "Subtitle", "İletişim numaralarınızı yönetin" }
+})
+
+<div class="bg-card-dark rounded-xl border border-border-dark overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-bg-dark border-b border-border-dark">
+            <tr>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Numara</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Etiket</th>
+                <th class="px-6 py-4 text-right text-xs font-semibold text-text-muted uppercase">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-border-dark">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-bg-dark/50 transition-colors">
+                        <td class="px-6 py-4 text-sm text-text-muted">#@item.PhoneNumberId</td>
+                        <td class="px-6 py-4 font-medium text-white">@item.PhoneNumber</td>
+                        <td class="px-6 py-4 text-sm text-primary">@item.Label</td>
+                        <td class="px-6 py-4">
+                            @await Html.PartialAsync("_TableActions", new ViewDataDictionary(ViewData) {
+                                { "Id", item.PhoneNumberId }, { "DeleteConfirm", "Bu numarayı silmek istediğinize emin misiniz?" }
+                            })
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-text-muted">
+                        <span class="material-symbols-outlined text-4xl mb-2">phone</span>
+                        <p>Henüz telefon numarası eklenmemiş</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

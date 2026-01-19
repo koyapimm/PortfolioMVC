@@ -1,0 +1,35 @@
+@model ICollection<PortfolioMVC.Models.SkillsTable>
+
+@if (Model != null && Model.Any())
+{
+    <section id="skills" class="py-20 px-4 md:px-8 bg-surface-dark/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="h-px w-12 bg-primary"></span>
+                <span class="text-primary font-semibold text-sm uppercase">Yeteneklerim</span>
+            </div>
+            <h2 class="text-white text-3xl font-bold mb-4">Teknik Beceriler</h2>
+            <p class="text-text-muted text-lg mb-12 max-w-2xl">Yazılım geliştirme alanındaki teknik uzmanlık ve yetkinlik seviyelerim.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach (var skill in Model)
+                {
+                    <div class="flex flex-col gap-4 rounded-xl border border-border-dark bg-card-dark p-6 hover:-translate-y-1 hover:border-primary/50 transition-all duration-300">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">code</span>
+                                </div>
+                                <h3 class="text-white font-bold">@skill.SkillName</h3>
+                            </div>
+                            <span class="text-primary font-bold">@(skill.SkillDegree)%</span>
+                        </div>
+                        <div class="w-full bg-background-dark rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full transition-all duration-500" style="width: @(skill.SkillDegree)%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

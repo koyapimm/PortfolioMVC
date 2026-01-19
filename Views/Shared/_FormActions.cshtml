@@ -1,0 +1,13 @@
+@{
+    var submitText = ViewData["SubmitText"] as string ?? "Kaydet";
+    var cancelController = ViewData["CancelController"] as string;
+}
+
+<div class="flex items-center justify-end gap-3 pt-6 border-t border-border-dark mt-6">
+    <a asp-action="Index" class="px-5 py-2.5 rounded-lg border border-border-dark text-white text-sm font-medium hover:bg-card-dark transition-colors">
+        İptal
+    </a>
+    <button type="submit" class="px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors">
+        @submitText
+    </button>
+</div>

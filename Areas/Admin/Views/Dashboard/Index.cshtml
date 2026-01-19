@@ -1,0 +1,80 @@
+@model IEnumerable<PortfolioMVC.Models.MessagesTable>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- Stats Cards -->
+@await Html.PartialAsync("_StatCard", new ViewDataDictionary(ViewData) {
+    { "CardTitle", "Toplam Proje" }, { "Value", ViewBag.TotalProjects }, { "Icon", "folder" }, { "Color", "primary" }
+})
+@await Html.PartialAsync("_StatCard", new ViewDataDictionary(ViewData) {
+    { "CardTitle", "Toplam Yetenek" }, { "Value", ViewBag.TotalSkills }, { "Icon", "code" }, { "Color", "purple" }
+})
+@await Html.PartialAsync("_StatCard", new ViewDataDictionary(ViewData) {
+    { "CardTitle", "Okunmamış Mesaj" }, { "Value", ViewBag.UnreadMessages }, { "Icon", "mail" }, { "Color", "yellow" }
+})
+@await Html.PartialAsync("_StatCard", new ViewDataDictionary(ViewData) {
+    { "CardTitle", "Toplam Mesaj" }, { "Value", ViewBag.TotalMessages }, { "Icon", "inbox" }, { "Color", "green" }
+})
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Recent Messages -->
+    <div class="lg:col-span-2 bg-card-dark rounded-xl border border-border-dark">
+        <div class="px-6 py-4 border-b border-border-dark flex items-center justify-between">
+            <h3 class="font-semibold text-white">Son Mesajlar</h3>
+            <a asp-controller="Messages" asp-action="Index" class="text-sm text-primary hover:text-white transition-colors">Tümünü Gör</a>
+        </div>
+        <div class="divide-y divide-border-dark">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var msg in Model)
+                {
+                    <a asp-controller="Messages" asp-action="Details" asp-route-id="@msg.MessageId" class="flex items-center gap-4 px-6 py-4 hover:bg-bg-dark/50 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm shrink-0">
+                            @(msg.FullName?.Substring(0, Math.Min(2, msg.FullName.Length)).ToUpper() ?? "?")
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-medium text-white text-sm">@msg.FullName</span>
+                                @if (msg.IsRead == false)
+                                {
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary text-white">Yeni</span>
+                                }
+                            </div>
+                            <p class="text-text-muted text-sm truncate">@msg.Subject</p>
+                        </div>
+                        <span class="text-xs text-text-muted shrink-0">@msg.CreatedAt?.ToString("dd MMM")</span>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="px-6 py-12 text-center text-text-muted">
+                    <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
+                    <p>Henüz mesaj yok</p>
+                </div>
+            }
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="bg-card-dark rounded-xl border border-border-dark p-6">
+        <h3 class="font-semibold text-white mb-4">Hızlı İşlemler</h3>
+        <div class="space-y-3">
+            <a asp-controller="Projects" asp-action="Create" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                Yeni Proje Ekle
+            </a>
+            <a asp-controller="Skills" asp-action="Create" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg border border-border-dark text-white text-sm font-medium hover:bg-bg-dark transition-colors">
+                <span class="material-symbols-outlined text-[20px]">code</span>
+                Yeni Yetenek Ekle
+            </a>
+            <a href="/" target="_blank" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg border border-border-dark text-white text-sm font-medium hover:bg-bg-dark transition-colors">
+                <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+                Siteyi Görüntüle
+            </a>
+        </div>
+    </div>
+</div>

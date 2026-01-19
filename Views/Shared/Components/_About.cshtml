@@ -1,0 +1,68 @@
+@model PortfolioMVC.Models.PersonsTable
+
+<section id="about" class="py-20 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-7">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="h-px w-12 bg-primary"></span>
+                    <span class="text-primary font-semibold text-sm uppercase">Ben Kimim</span>
+                </div>
+                <h2 class="text-white text-4xl font-bold mb-8">Hakkımda<span class="text-primary">.</span></h2>
+                <p class="text-gray-400 text-lg leading-relaxed">@(Model?.Description ?? "Açıklama buraya gelecek.")</p>
+                
+                @if (!string.IsNullOrEmpty(Model?.CvUrl))
+                {
+                    <a href="@Model.CvUrl" target="_blank" class="inline-flex items-center gap-3 mt-10 px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all">
+                        <span>CV İndir</span>
+                        <span class="material-symbols-outlined">download</span>
+                    </a>
+                }
+            </div>
+            
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-card-dark p-6 rounded-2xl border border-white/5">
+                    <h3 class="text-white font-semibold mb-4 pb-4 border-b border-white/10">Detaylar</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        @if (!string.IsNullOrEmpty(Model?.Address))
+                        {
+                            <div>
+                                <div class="flex items-center gap-2 text-primary mb-1">
+                                    <span class="material-symbols-outlined text-lg">location_on</span>
+                                    <span class="text-gray-400 text-sm">Konum</span>
+                                </div>
+                                <p class="text-white font-medium pl-7">@Model.Address</p>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model?.WebUrl))
+                        {
+                            <div>
+                                <div class="flex items-center gap-2 text-primary mb-1">
+                                    <span class="material-symbols-outlined text-lg">language</span>
+                                    <span class="text-gray-400 text-sm">Website</span>
+                                </div>
+                                <a href="@Model.WebUrl" target="_blank" class="text-white font-medium pl-7 hover:text-primary transition-colors">Web Sitesi</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+                
+                @if (Model?.PhoneNumbersTables != null && Model.PhoneNumbersTables.Any())
+                {
+                    @foreach (var phone in Model.PhoneNumbersTables)
+                    {
+                        <div class="flex items-center gap-4 p-4 bg-card-dark rounded-xl border border-white/5 hover:border-primary/50 transition-colors">
+                            <div class="flex items-center justify-center rounded-lg bg-[#223c49] text-primary h-10 w-10">
+                                <span class="material-symbols-outlined">call</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-500 uppercase">@(phone.Label ?? "Telefon")</span>
+                                <p class="text-white">@phone.PhoneNumber</p>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>

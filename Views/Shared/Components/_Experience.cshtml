@@ -1,0 +1,44 @@
+@model ICollection<PortfolioMVC.Models.ExperienceTable>
+
+@if (Model != null && Model.Any())
+{
+    <section id="experience" class="py-20 px-4 md:px-8 bg-surface-dark/30">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-white text-3xl font-extrabold mb-2">İş Deneyimim</h2>
+            <p class="text-text-muted text-lg mb-12">Profesyonel deneyimlerim ve kariyer yolculuğum.</p>
+            
+            <div class="space-y-8">
+                @foreach (var exp in Model.OrderByDescending(e => e.StartYear))
+                {
+                    <div class="flex gap-6">
+                        <div class="flex flex-col items-center">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full @(exp.Present == true ? "bg-primary/20 border border-primary text-primary" : "bg-card-dark border border-border-dark text-text-muted") z-10">
+                                <span class="material-symbols-outlined">work</span>
+                            </div>
+                            <div class="w-0.5 bg-border-dark h-full mt-2"></div>
+                        </div>
+                        <div class="flex-1 pb-8">
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                @if (exp.Present == true)
+                                {
+                                    <span class="px-3 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase">Şu An</span>
+                                }
+                                <span class="text-text-muted text-sm">
+                                    @exp.StartYear - @(exp.Present == true ? "Devam Ediyor" : exp.EndYear?.ToString())
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">@exp.Title</h3>
+                            <p class="text-primary text-lg font-medium mb-4">@exp.Company</p>
+                            @if (!string.IsNullOrEmpty(exp.Description))
+                            {
+                                <div class="bg-card-dark rounded-xl p-6 border border-border-dark">
+                                    <p class="text-gray-400 leading-relaxed">@exp.Description</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

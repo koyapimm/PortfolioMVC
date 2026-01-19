@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.22">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Views\Articles\" />
+    <Folder Include="Areas\Admin\Views\Awards\" />
+    <Folder Include="Areas\Admin\Views\Categories\" />
+    <Folder Include="Areas\Admin\Views\Certificates\" />
+    <Folder Include="Areas\Admin\Views\Education\" />
+    <Folder Include="Areas\Admin\Views\Experience\" />
+    <Folder Include="Areas\Admin\Views\Messages\" />
+    <Folder Include="Areas\Admin\Views\Person\" />
+    <Folder Include="Areas\Admin\Views\PhoneNumbers\" />
+    <Folder Include="Areas\Admin\Views\Projects\" />
+    <Folder Include="Areas\Admin\Views\Services\" />
+    <Folder Include="Areas\Admin\Views\SocialLinks\" />
+    <Folder Include="Areas\Admin\Views\Testimonials\" />
+  </ItemGroup>
+
+</Project>

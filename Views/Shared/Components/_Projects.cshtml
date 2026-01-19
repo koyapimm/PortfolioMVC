@@ -1,0 +1,45 @@
+@model IEnumerable<PortfolioMVC.Models.ProjectTable>
+
+@if (Model?.Any() == true)
+{
+    <section id="projects" class="py-20 px-4 md:px-8 bg-surface-dark/30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-extrabold text-white mb-4">Seçili <span class="text-primary">Projeler</span></h2>
+            <p class="text-lg text-slate-400 mb-12 max-w-2xl">Modern işletmeler için hazırlanmış dijital ürünler ve projeler.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach (var project in Model)
+                {
+                    <div class="group cursor-pointer flex flex-col gap-4">
+                        <div class="relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-surface-dark ring-1 ring-white/10">
+                            @if (!string.IsNullOrEmpty(project.ImageUrl))
+                            {
+                                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('@project.ImageUrl');"></div>
+                            }
+                            else
+                            {
+                                <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-6xl text-primary/30">folder</span>
+                                </div>
+                            }
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <span class="bg-primary text-white text-sm font-semibold px-5 py-2 rounded-full translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                    Detayları Gör
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors">@project.Title</h3>
+                                <p class="text-sm text-text-muted mt-1">@(project.Category?.CategoryName ?? "Kategori Yok")</p>
+                            </div>
+                            <div class="size-8 rounded-full border border-slate-700 flex items-center justify-center text-slate-400 group-hover:border-primary group-hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-lg">north_east</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

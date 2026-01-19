@@ -1,0 +1,41 @@
+@model IEnumerable<PortfolioMVC.Models.TestimonialsTable>
+
+@if (Model?.Any() == true)
+{
+    <section id="testimonials" class="py-20 px-4 md:px-8 bg-surface-dark/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-primary font-bold text-sm uppercase">Referanslar</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2">Müşteri Yorumları</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach (var testimonial in Model)
+                {
+                    <div class="flex flex-col gap-6 rounded-xl border border-border-dark bg-card-dark p-6">
+                        <div class="text-primary">
+                            <span class="material-symbols-outlined text-4xl">format_quote</span>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed italic">"@testimonial.Text"</p>
+                        <div class="flex items-center gap-4 mt-auto pt-4 border-t border-border-dark">
+                            @if (!string.IsNullOrEmpty(testimonial.ImageUrl))
+                            {
+                                <img src="@testimonial.ImageUrl" alt="@testimonial.AuthorName" class="w-12 h-12 rounded-full object-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                            }
+                            <div>
+                                <h4 class="text-white font-semibold">@testimonial.AuthorName</h4>
+                                <p class="text-text-muted text-sm">@testimonial.AuthorTitle</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

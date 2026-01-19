@@ -1,0 +1,70 @@
+@model IEnumerable<PortfolioMVC.Models.MessagesTable>
+@{
+    ViewData["Title"] = "Mesajlar";
+}
+
+@await Html.PartialAsync("_CrudHeader", new ViewDataDictionary(ViewData) {
+    { "PageTitle", "Mesajlar" }, { "Subtitle", "Gelen mesajlarınızı görüntüleyin" }, { "ShowAddButton", false }
+})
+
+<div class="bg-card-dark rounded-xl border border-border-dark overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-bg-dark border-b border-border-dark">
+            <tr>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Ad Soyad</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">E-posta</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Konu</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Tarih</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase">Durum</th>
+                <th class="px-6 py-4 text-right text-xs font-semibold text-text-muted uppercase">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-border-dark">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-bg-dark/50 transition-colors @(item.IsRead != true ? "bg-primary/5" : "")">
+                        <td class="px-6 py-4 text-sm text-text-muted">#@item.MessageId</td>
+                        <td class="px-6 py-4 font-medium text-white">@item.FullName</td>
+                        <td class="px-6 py-4 text-sm text-primary">@item.Email</td>
+                        <td class="px-6 py-4 text-sm text-text-muted">@item.Subject</td>
+                        <td class="px-6 py-4 text-sm text-text-muted">@item.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="px-6 py-4">
+                            @if (item.IsRead == true)
+                            {
+                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400">
+                                    <span class="material-symbols-outlined text-[14px]">check</span> Okundu
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-[14px]">mail</span> Yeni
+                                </span>
+                            }
+                        </td>
+                        <td class="px-6 py-4">
+                            <form asp-action="Delete" asp-route-id="@item.MessageId" method="post" onsubmit="return confirm('Bu mesajı silmek istediğinize emin misiniz?');" class="inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="p-2 rounded-lg text-text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Sil">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-text-muted">
+                        <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
+                        <p>Henüz mesaj yok</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
